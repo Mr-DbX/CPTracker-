@@ -1,46 +1,46 @@
-const PLATFORM_INFO = {
+const BASE_LOGO_URL =
+    "https://raw.githubusercontent.com/Mr-DbX/CPTracker-/master/assets/logos/";
+
+module.exports = {
     "codeforces.com": {
         name: "Codeforces",
         color: 0x1F8ACB,
-        logo: "https://sta.codeforces.com/s/97531/images/codeforces-logo-with-telegram.png"
+        logo: `${BASE_LOGO_URL}cf.png`,
     },
 
     "codechef.com": {
         name: "CodeChef",
-        color: 0x5B4638,
-        // Temporary PNG logo (SVGs don't work reliably in Discord embeds)
-        logo: "https://cdn.codechef.com/sites/all/themes/abessive/logo.png"
+        color: 0x8B5A2B,
+        logo: `${BASE_LOGO_URL}cc.png`,
     },
 
     "leetcode.com": {
         name: "LeetCode",
         color: 0xFFA116,
-        logo: "https://leetcode.com/static/images/LeetCode_logo_rvs.png"
+        logo: `${BASE_LOGO_URL}lc.png`,
     },
 
     "atcoder.jp": {
         name: "AtCoder",
-        color: 0x2F3136,
-        logo: "https://img.atcoder.jp/assets/atcoder.png"
+        color: 0x222222,
+        logo: `${BASE_LOGO_URL}ac.png`,
     },
 
     "hackerrank.com": {
         name: "HackerRank",
         color: 0x2EC866,
-        logo: "https://hrcdn.net/fcore/assets/brand/h_mark_sm-79a8e0fb5f.png"
+        logo: `${BASE_LOGO_URL}hr.png`,
     },
 
     "hackerearth.com": {
         name: "HackerEarth",
-        color: 0x00ACC1,
-        logo: "https://static-fastly.hackerearth.com/static/hackerearth/images/logo/HE_identity.png"
+        color: 0x323754,
+        logo: `${BASE_LOGO_URL}he.png`,
     },
 
     "topcoder.com": {
         name: "TopCoder",
-        color: 0xEF3E42,
-        logo: "https://www.topcoder.com/wp-content/uploads/2021/10/Topcoder.png"
-    }
+        color: 0x29A8E0,
+        logo: `${BASE_LOGO_URL}tc.png`,
+    },
 };
-
-module.exports = PLATFORM_INFO;

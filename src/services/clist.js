@@ -12,7 +12,7 @@ const ALLOWED_PLATFORMS = [
     "topcoder.com"
 ];
 
-async function getUpcomingContests(limit = 5) {
+async function fetchContests() {
     try {
         const response = await axios.get(BASE_URL, {
             params: {
@@ -20,15 +20,14 @@ async function getUpcomingContests(limit = 5) {
                 api_key: process.env.API_KEY,
                 order_by: "start",
                 start__gte: new Date().toISOString(),
-                limit: 50 // Fetch more contests first
+                limit: 50
             }
         });
 
-        const contests = response.data.objects
+        return response.data.objects
             .filter(contest =>
                 ALLOWED_PLATFORMS.includes(contest.resource)
             )
-            .slice(0, limit)
             .map(contest => ({
                 name: contest.event,
                 platform: contest.resource,
@@ -38,14 +37,18 @@ async function getUpcomingContests(limit = 5) {
                 url: contest.href
             }));
 
-        return contests;
-
     } catch (error) {
         console.error(error.response?.data || error.message);
         return [];
     }
 }
 
+async function getUpcomingContests(limit = 5) {
+    const contests = await fetchContests();
+    return contests.slice(0, limit);
+}
+
 module.exports = {
+    fetchContests,
     getUpcomingContests
 };

@@ -1,8 +1,12 @@
+const { SlashCommandBuilder } = require("discord.js");
+
 const { getUpcomingContests } = require("../services/clist");
 const { createContestEmbed } = require("../utils/embedBuilder");
 
 module.exports = {
-    name: "upcoming",
+    data: new SlashCommandBuilder()
+        .setName("upcoming")
+        .setDescription("Shows the next upcoming coding contests"),
 
     async execute(interaction) {
 
@@ -16,9 +20,7 @@ module.exports = {
             });
         }
 
-        const embeds = contests.map(contest =>
-            createContestEmbed(contest)
-        );
+        const embeds = contests.map(createContestEmbed);
 
         await interaction.editReply({
             embeds

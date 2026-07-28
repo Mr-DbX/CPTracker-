@@ -1,23 +1,33 @@
 require("dotenv").config();
 
-const { REST, Routes, SlashCommandBuilder } = require("discord.js");
+const fs = require("fs");
+const path = require("path");
 
-const commands = [
-    new SlashCommandBuilder()
-        .setName("ping")
-        .setDescription("Replies with Pong!"),
+const { REST, Routes } = require("discord.js");
 
-    new SlashCommandBuilder()
-        .setName("upcoming")
-        .setDescription("Shows the next upcoming coding contests")
+const commands = [];
 
-].map(command => command.toJSON());
+const commandsPath = path.join(__dirname, "src", "commands");
+const commandFiles = fs
+    .readdirSync(commandsPath)
+    .filter(file => file.endsWith(".js"));
+
+for (const file of commandFiles) {
+    const filePath = path.join(commandsPath, file);
+    const command = require(filePath);
+
+    if ("data" in command && "execute" in command) {
+        commands.push(command.data.toJSON());
+    } else {
+        console.warn(`[WARNING] ${file} is missing "data" or "execute".`);
+    }
+}
 
 const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_TOKEN);
 
 (async () => {
     try {
-        console.log("Registering slash commands...");
+        console.log(`Registering ${commands.length} slash commands...`);
 
         await rest.put(
             Routes.applicationGuildCommands(
