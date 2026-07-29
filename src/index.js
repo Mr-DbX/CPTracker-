@@ -32,8 +32,14 @@ for (const file of commandFiles) {
     }
 }
 
+const startReminderJob = require("./jobs/reminderJob");
+
 client.once("clientReady", () => {
+
     console.log(`✅ Logged in as ${client.user.tag}`);
+
+    startReminderJob(client);
+
 });
 
 client.on("interactionCreate", async interaction => {
