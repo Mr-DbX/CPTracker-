@@ -41,8 +41,8 @@ async function sendReminder(channel, contest, type) {
             return;
     }
 
-    await channel.send({
-    content: `<@&${process.env.PING_ROLE_ID}>`,
+   await channel.send({
+    content: `<@&${process.env.PING_ROLE_ID}>\n${content}`,
     embeds: [embed]
 });
 
