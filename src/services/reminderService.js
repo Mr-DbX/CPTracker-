@@ -42,9 +42,9 @@ async function sendReminder(channel, contest, type) {
     }
 
     await channel.send({
-        content,
-        embeds: [embed]
-    });
+    content: `<@&${process.env.PING_ROLE_ID}>`,
+    embeds: [embed]
+});
 
 }
 
