@@ -33,6 +33,7 @@ for (const file of commandFiles) {
 }
 
 const startReminderJob = require("./jobs/reminderJob");
+const startHealthServer = require("./healthServer");
 
 client.once("clientReady", () => {
 
@@ -76,5 +77,9 @@ client.on("interactionCreate", async interaction => {
     }
 
 });
+
+// Start the health-check HTTP server before logging in so Render's port
+// binding requirement is met immediately while the bot connects.
+startHealthServer();
 
 client.login(process.env.DISCORD_TOKEN);
